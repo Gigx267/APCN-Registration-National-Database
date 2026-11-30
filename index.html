@@ -59,7 +59,7 @@ img{max-width:100%;display:block}
 }
 .header-inner{display:flex;align-items:center;gap:16px;padding:22px 0 24px;position:relative;z-index:2}
 
-/* LOGO SLOT — replace apcn-logo.png or paste your logo URL in the src below */
+/* LOGO SLOT — replace LOGO.jpeg or paste your logo URL in the src below */
 .logo-box{
   width:74px;height:74px;flex:0 0 74px;border-radius:18px;background:#fff;
   display:grid;place-items:center;overflow:hidden;position:relative;
@@ -99,16 +99,35 @@ img{max-width:100%;display:block}
 
 /* ============================ FEE CARD ============================ */
 .fee-card{
-  display:flex;gap:14px;align-items:center;
+  display:flex;gap:14px;align-items:flex-start;
   background:linear-gradient(135deg,#ffffff 0%,#f2fbf6 100%);
   border:1.5px solid var(--green);border-left:7px solid var(--red);
   border-radius:var(--radius);padding:16px 18px;margin:24px 0;
   box-shadow:var(--shadow);
 }
-.fee-icon{font-size:26px;line-height:1}
+.fee-icon{font-size:26px;line-height:1;flex:0 0 auto;margin-top:2px}
+.fee-body{flex:1;min-width:0}
 .fee-card h3{margin:0 0 3px;font-size:15px;color:var(--green-900)}
 .fee-card p{margin:0;font-size:13.5px;color:var(--muted)}
 .fee-amount{font-weight:800;color:var(--red);font-size:17px}
+
+/* Chapter payment block inside the fee card */
+.paybox{
+  margin-top:14px;border:1px solid #f0c2c7;border-left:4px solid var(--red);
+  background:var(--red-50);border-radius:12px;padding:13px 15px;
+}
+.pay-title{
+  font-size:11.5px;font-weight:800;letter-spacing:1px;text-transform:uppercase;
+  color:var(--red-700);margin-bottom:9px;
+}
+.pay-rows{display:grid;gap:6px;font-size:13px;color:var(--ink)}
+.pay-rows .row{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.pay-rows .k{color:#7a5560}
+.pay-rows .v{font-weight:800;color:var(--ink);letter-spacing:.3px}
+.pay-note{
+  margin-top:10px;padding-top:9px;border-top:1px dashed #e9b6bc;
+  font-size:11.8px;line-height:1.5;color:#8e1220;
+}
 
 /* ============================ SECTIONS ============================ */
 .section{
@@ -203,11 +222,6 @@ input::placeholder,textarea::placeholder{color:#9db0a7}
   position:relative;background:#fff;box-shadow:0 2px 8px rgba(0,80,45,.08);
 }
 .thumb img{width:100%;height:100%;object-fit:cover}
-.thumb .x{
-  position:absolute;top:3px;right:3px;width:20px;height:20px;border-radius:50%;
-  background:var(--red);color:#fff;border:none;font-size:12px;line-height:1;
-  cursor:pointer;display:grid;place-items:center;font-weight:800;
-}
 
 /* ============================ ALERTS ============================ */
 .alert{padding:15px 17px;border-radius:12px;font-size:14.3px;margin:0 0 18px;display:none;line-height:1.5}
@@ -256,6 +270,13 @@ input::placeholder,textarea::placeholder{color:#9db0a7}
   font-weight:800;color:var(--green-900);font-size:14px;letter-spacing:.4px;
 }
 
+/* ============================ FOOTER ============================ */
+.site-footer{
+  background:linear-gradient(135deg,#003a22,#00693f);color:#dff0e7;
+  padding:26px 0;text-align:center;font-size:13px;line-height:1.6;
+}
+.site-footer strong{color:#fff}
+.site-footer .dot{color:var(--red);font-weight:800}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 
 /* ============================ MODERN BENTO UI ============================ */
@@ -301,7 +322,7 @@ body{
   background:linear-gradient(135deg,rgba(255,255,255,.96),rgba(231,246,238,.96));
 }
 .fee-icon{
-  width:50px;height:50px;border-radius:16px;display:grid;place-items:center;
+  width:50px;height:50px;flex-basis:50px;border-radius:16px;display:grid;place-items:center;
   background:linear-gradient(145deg,#fff,#dff2e7);box-shadow:0 8px 18px rgba(0,135,81,.11);
 }
 .fee-card h3{font-size:16px}
@@ -381,8 +402,9 @@ input:focus,select:focus,textarea:focus{
   .brand-text p{font-size:11.5px}
   .brand-tag{display:none}
   .progress-bar{width:calc(100% - 28px);top:8px;border-radius:15px}
-  .fee-card{border-radius:18px;padding:16px;margin:16px 0}
+  .fee-card{border-radius:18px;padding:16px;margin:16px 0;flex-direction:column;gap:10px}
   .fee-icon{width:44px;height:44px;border-radius:14px}
+  .pay-rows{font-size:12.5px}
   .section{border-radius:18px;margin-bottom:14px}
   .section-head{min-height:68px;padding:15px 16px}
   .section-body{padding:16px}
@@ -398,22 +420,14 @@ input:focus,select:focus,textarea:focus{
   .section:nth-of-type(4){animation-delay:.09s}.section:nth-of-type(5){animation-delay:.12s}
   @keyframes bentoIn{from{opacity:0;transform:translateY(12px) scale(.995)}to{opacity:1;transform:none}}
 }
-
-/* ============================ FOOTER ============================ */
-.site-footer{
-  background:linear-gradient(135deg,#003a22,#00693f);color:#dff0e7;
-  padding:26px 0;text-align:center;font-size:13px;line-height:1.6;
-}
-.site-footer strong{color:#fff}
-.site-footer .dot{color:var(--red);font-weight:800}
 </style>
 </head>
 <body>
 
 <!-- ================================================================
      HEADER  ·  LOGO SLOT
-     Replace the src below with your logo file (e.g. "apcn-logo.png")
-     or a hosted URL. If the file is missing, the APCN text fallback shows.
+     The logo file must sit next to this HTML file and be named LOGO.jpeg
+     (or change the src below to any hosted logo URL).
      ================================================================ -->
 <header class="site-header">
   <div class="wrap header-inner">
@@ -440,16 +454,29 @@ input:focus,select:focus,textarea:focus{
 
 <main class="wrap">
 
-  <!-- ======================= FEE NOTICE ======================= -->
+  <!-- ======================= FEE + CHAPTER PAYMENT ======================= -->
   <div class="fee-card">
     <div class="fee-icon">👨‍🍳</div>
-    <div>
+    <div class="fee-body">
       <h3>APCN Registration Fee</h3>
       <p>
         <span class="fee-amount" id="feeAmount">₦150,000</span> —
-        includes your official <strong>APCN Chef Jacket</strong>. Payment instructions will be sent
-        to you by email after your registration is reviewed.
+        includes your official <strong>APCN Chef Jacket</strong>.
       </p>
+
+      <div class="paybox">
+        <div class="pay-title">Kindly pay your monthly dues into the Chapter account</div>
+        <div class="pay-rows">
+          <div class="row"><span class="k">Account Name</span><span class="v">APCN / FCT CHAPTER</span></div>
+          <div class="row"><span class="k">Account Number</span><span class="v">092 6961 440</span></div>
+          <div class="row"><span class="k">Bank</span><span class="v">GTBank (GTB)</span></div>
+        </div>
+        <div class="pay-note">
+          Use your <strong>full name</strong> and your <strong>reference number</strong> as the payment
+          narration, then forward your proof of payment to the Secretariat. Your registration is
+          activated only after payment is confirmed.
+        </div>
+      </div>
     </div>
   </div>
 
@@ -471,6 +498,7 @@ input:focus,select:focus,textarea:focus{
     <!-- hidden helpers for EmailJS templates -->
     <input type="hidden" name="from_name" id="fromName" value="" />
     <input type="hidden" name="reply_to" id="replyTo" value="" />
+    <!-- ▼▼ CHANGE THE FEE STRING HERE IF YOU DECIDE ON A DIFFERENT AMOUNT ▼▼ -->
     <input type="hidden" name="membership_fee" value="₦150,000 (includes APCN Chef Jacket)" />
     <input type="hidden" name="submitted_at" id="submittedAt" value="" />
     <input type="hidden" name="reference_no" id="referenceNo" value="" />
@@ -820,7 +848,6 @@ input:focus,select:focus,textarea:focus{
       </div>
       <div class="section-body">
 
-        <!-- A. Personal photographs -->
         <div class="field">
           <label class="lbl">📸 A. Professional Portrait / Headshot <span class="req">*</span></label>
           <label class="upload" for="headshot" id="headshotLabel">
@@ -845,7 +872,6 @@ input:focus,select:focus,textarea:focus{
           <div class="previews" id="secondPhotoPreview"></div>
         </div>
 
-        <!-- B. CV -->
         <div class="field">
           <label class="lbl">📄 B. Updated Professional CV <span class="req">*</span></label>
           <label class="upload" for="cv" id="cvLabel">
@@ -858,7 +884,6 @@ input:focus,select:focus,textarea:focus{
           <div class="previews" id="cvPreview"></div>
         </div>
 
-        <!-- C. Evidence of professional work -->
         <div class="field">
           <label class="lbl">👨‍🍳 C. Evidence of Professional Work — 3 to 5 Photographs <span class="req">*</span></label>
           <label class="upload" for="workPhotos" id="workPhotosLabel">
@@ -1125,16 +1150,16 @@ input:focus,select:focus,textarea:focus{
 
 <script>
 /* ================================================================
-   1. CONFIGURATION — PUT YOUR EMAILJS KEYS HERE
+   1. CONFIGURATION — YOUR EMAILJS KEYS (ALREADY CONNECTED)
    ================================================================ */
 const CONFIG = {
-  PUBLIC_KEY : "YOUR_PUBLIC_KEY",     // EmailJS → Account → General → Public Key
-  SERVICE_ID : "YOUR_SERVICE_ID",     // EmailJS → Email Services → Service ID
-  TEMPLATE_ID: "YOUR_TEMPLATE_ID",    // EmailJS → Email Templates → Template ID
+  PUBLIC_KEY : "t5krBUt7-4_-ka-7m",     // ✅ your public key
+  SERVICE_ID : "service_4p2t1na",       // ✅ your service ID
+  TEMPLATE_ID: "template_60jhj1t",      // ✅ your template ID
 
-  FEE: "₦150,000",                    // change to "150" or "$150" if needed
-  MAX_FILE_MB: 5,                     // per file
-  MAX_TOTAL_MB: 20,                   // total across all uploads
+  FEE: "₦150,000",                      // ▼ change to "₦150" only if that is truly the fee
+  MAX_FILE_MB: 5,
+  MAX_TOTAL_MB: 20,
   MIN_WORK_PHOTOS: 3,
   MAX_WORK_PHOTOS: 5
 };
@@ -1199,7 +1224,7 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 /* ================================================================
-   4. CONDITIONAL FIELDS  ("If yes…" / "Other")
+   4. CONDITIONAL FIELDS
    ================================================================ */
 function refreshConditionals(){
   document.querySelectorAll('[data-cond]').forEach(box => {
@@ -1250,7 +1275,7 @@ function updateProgress(){
 }
 
 /* ================================================================
-   6. FILE UPLOAD HANDLING (preview, size, count)
+   6. FILE UPLOAD HANDLING
    ================================================================ */
 function humanSize(bytes){
   return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
@@ -1267,7 +1292,6 @@ function handleUpload(inputId, nameLabelId, previewId, opts = {}){
     preview.innerHTML = '';
     nameEl.textContent = '';
 
-    // size check
     let totalBytes = 0;
     for (const f of files){
       if (f.size > CONFIG.MAX_FILE_MB * 1024 * 1024){
@@ -1281,7 +1305,6 @@ function handleUpload(inputId, nameLabelId, previewId, opts = {}){
       totalBytes += f.size;
     }
 
-    // count check (work photos)
     if (opts.minCount || opts.maxCount){
       if (files.length && files.length < opts.minCount){
         showWorkPhotoError(`You have selected ${files.length} photo(s). Minimum is ${opts.minCount}.`);
@@ -1306,7 +1329,6 @@ function handleUpload(inputId, nameLabelId, previewId, opts = {}){
       label.classList.remove('filled');
     }
 
-    // thumbnails for images
     files.slice(0, 8).forEach(f => {
       if (!f.type.startsWith('image/')) return;
       const url = URL.createObjectURL(f);
@@ -1356,7 +1378,6 @@ function validateFiles(){
     if (el && el.files) Array.from(el.files).forEach(f => allFiles.push(f));
   });
 
-  // work photo count
   const wp = document.getElementById('workPhotos').files;
   if (wp.length < CONFIG.MIN_WORK_PHOTOS){
     showWorkPhotoError(`Please upload at least ${CONFIG.MIN_WORK_PHOTOS} professional work photographs (you selected ${wp.length}).`);
@@ -1369,7 +1390,6 @@ function validateFiles(){
   }
   showWorkPhotoError('');
 
-  // total size
   const total = allFiles.reduce((s, f) => s + f.size, 0);
   if (total > CONFIG.MAX_TOTAL_MB * 1024 * 1024){
     showError(`Your total upload is ${humanSize(total)}. Please keep all uploads under ${CONFIG.MAX_TOTAL_MB}MB in total.`);
@@ -1382,24 +1402,20 @@ form.addEventListener('submit', async (e) => {
   e.preventDefault();
   clearError();
 
-  // Native validation
   if (!form.checkValidity()){
     form.reportValidity();
     showError('Some required fields are missing or invalid. Please scroll up and check the highlighted fields.');
     return;
   }
 
-  // File validation
   if (!validateFiles()) return;
 
-  // Build reference number
   const ref = 'APCN-' + Date.now().toString().slice(-6);
   document.getElementById('referenceNo').value = ref;
   document.getElementById('submittedAt').value = new Date().toLocaleString('en-NG');
   document.getElementById('fromName').value = document.getElementById('fullName').value.trim();
   document.getElementById('replyTo').value  = document.getElementById('email').value.trim();
 
-  // Loading state
   submitBtn.disabled = true;
   submitBtn.classList.add('loading');
   submitLabel.textContent = 'Submitting your registration…';
@@ -1409,7 +1425,6 @@ form.addEventListener('submit', async (e) => {
       publicKey: CONFIG.PUBLIC_KEY
     });
 
-    // Success
     document.getElementById('refNumber').textContent = 'Ref: ' + ref;
     form.style.display = 'none';
     successCard.classList.add('show');
@@ -1429,7 +1444,7 @@ form.addEventListener('submit', async (e) => {
 });
 
 /* ================================================================
-   8. EXTRA — keep signature in sync hint
+   8. Signature sync helper
    ================================================================ */
 document.getElementById('fullName').addEventListener('blur', function(){
   const sig = document.getElementById('signature');
