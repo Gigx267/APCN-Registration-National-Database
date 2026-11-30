@@ -1,0 +1,1298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#008751" />
+<title>APCN Professional Membership Registration | Association of Professional Chefs Nigeria</title>
+<meta name="description" content="Official digital membership registration and national database form for the Association of Professional Chefs Nigeria (APCN)." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+
+<!-- EmailJS SDK -->
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+<style>
+/* ============================================================
+   APCN BRAND COLOURS  —  GREEN / WHITE / RED
+   ============================================================ */
+:root{
+  --green:#008751;
+  --green-700:#00693f;
+  --green-900:#004a2c;
+  --green-50:#eaf6f0;
+  --red:#E11D2E;
+  --red-700:#b31322;
+  --red-50:#fdecee;
+  --white:#ffffff;
+  --ink:#0f231a;
+  --muted:#5c6f66;
+  --line:#dbe7e1;
+  --bg:#f4f9f6;
+  --radius:14px;
+  --shadow:0 10px 30px rgba(0,80,45,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+  background:var(--bg);
+  color:var(--ink);
+  line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;display:block}
+.wrap{max-width:960px;margin:0 auto;padding:0 18px}
+
+/* ============================ HEADER ============================ */
+.site-header{
+  background:linear-gradient(135deg,#003a22 0%,#008751 55%,#0aa262 100%);
+  color:#fff;position:relative;overflow:hidden;
+}
+.site-header::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(circle at 88% 12%,rgba(255,255,255,.16),transparent 55%),
+             radial-gradient(circle at 8% 95%,rgba(225,29,46,.22),transparent 45%);
+}
+.header-inner{display:flex;align-items:center;gap:16px;padding:22px 0 24px;position:relative;z-index:2}
+
+/* LOGO SLOT — replace apcn-logo.png or paste your logo URL in the src below */
+.logo-box{
+  width:74px;height:74px;flex:0 0 74px;border-radius:18px;background:#fff;
+  display:grid;place-items:center;overflow:hidden;position:relative;
+  box-shadow:0 8px 22px rgba(0,0,0,.22);border:2px solid rgba(255,255,255,.6);
+}
+.logo-box img{width:100%;height:100%;object-fit:contain;padding:7px}
+.logo-fallback{
+  position:absolute;inset:0;display:grid;place-items:center;
+  font-weight:800;font-size:15px;color:var(--green);letter-spacing:.6px;
+}
+.brand-text h1{
+  margin:0;font-family:'Playfair Display',Georgia,serif;
+  font-size:clamp(18px,3.4vw,26px);line-height:1.18;letter-spacing:-.3px;
+}
+.brand-text p{margin:6px 0 0;font-size:clamp(11.5px,2vw,13.5px);opacity:.92;font-weight:500}
+.brand-tag{
+  display:inline-block;margin-top:8px;padding:3px 10px;border-radius:99px;
+  background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);
+  font-size:11px;font-weight:700;letter-spacing:.7px;text-transform:uppercase;
+}
+.flag-stripe{display:flex;height:6px}
+.flag-stripe span{flex:1}
+.flag-stripe .g{background:#008751}
+.flag-stripe .w{background:#ffffff}
+.flag-stripe .r{background:#E11D2E}
+
+/* ======================== PROGRESS BAR ======================== */
+.progress-bar{
+  position:sticky;top:0;z-index:80;background:rgba(255,255,255,.97);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);box-shadow:0 2px 12px rgba(0,80,45,.06);
+}
+.progress-inner{display:flex;align-items:center;gap:14px;padding:11px 0}
+.track{flex:1;height:9px;border-radius:99px;background:var(--green-50);overflow:hidden;border:1px solid var(--line)}
+.fill{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--green),#19b56f);transition:width .35s ease}
+.progress-text{font-size:12.5px;font-weight:800;color:var(--green-700);white-space:nowrap;letter-spacing:.2px}
+
+/* ============================ FEE CARD ============================ */
+.fee-card{
+  display:flex;gap:14px;align-items:center;
+  background:linear-gradient(135deg,#ffffff 0%,#f2fbf6 100%);
+  border:1.5px solid var(--green);border-left:7px solid var(--red);
+  border-radius:var(--radius);padding:16px 18px;margin:24px 0;
+  box-shadow:var(--shadow);
+}
+.fee-icon{font-size:26px;line-height:1}
+.fee-card h3{margin:0 0 3px;font-size:15px;color:var(--green-900)}
+.fee-card p{margin:0;font-size:13.5px;color:var(--muted)}
+.fee-amount{font-weight:800;color:var(--red);font-size:17px}
+
+/* ============================ SECTIONS ============================ */
+.section{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  box-shadow:var(--shadow);margin-bottom:22px;overflow:hidden;
+}
+.section-head{
+  display:flex;gap:13px;align-items:center;padding:17px 20px;
+  background:linear-gradient(180deg,#f7fdf9,#ffffff);border-bottom:1px solid var(--line);
+}
+.badge{
+  width:38px;height:38px;flex:0 0 38px;border-radius:11px;
+  background:linear-gradient(135deg,var(--green),#12a866);color:#fff;
+  display:grid;place-items:center;font-weight:800;font-size:15px;
+  box-shadow:0 5px 14px rgba(0,135,81,.3);
+}
+.section-head h2{margin:0;font-size:16.5px;font-weight:800;letter-spacing:-.2px}
+.section-head p{margin:2px 0 0;font-size:12.8px;color:var(--muted);font-weight:500}
+.section-body{padding:20px}
+
+/* ============================ FIELDS ============================ */
+.field{margin-bottom:18px}
+.field:last-child{margin-bottom:0}
+.lbl{display:block;font-size:13.5px;font-weight:700;margin-bottom:7px;color:#173b2b}
+.req{color:var(--red);margin-left:3px;font-weight:800}
+.hint{display:block;font-size:12.4px;color:var(--muted);font-weight:500;margin-top:6px;line-height:1.45}
+
+input[type="text"],input[type="email"],input[type="tel"],input[type="date"],select,textarea{
+  width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:11px;
+  font-family:inherit;font-size:15px;color:var(--ink);background:#fff;
+  transition:border-color .18s,box-shadow .18s,background .18s;
+  appearance:none;-webkit-appearance:none;
+}
+select{
+  background-image:url("data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23008751' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 13px center;background-size:17px;
+  padding-right:40px;
+}
+textarea{min-height:98px;resize:vertical;line-height:1.55}
+input:focus,select:focus,textarea:focus{
+  outline:none;border-color:var(--green);background:#fff;
+  box-shadow:0 0 0 4px rgba(0,135,81,.13);
+}
+input:user-invalid,select:user-invalid,textarea:user-invalid{
+  border-color:var(--red);background:#fff8f9;
+}
+input::placeholder,textarea::placeholder{color:#9db0a7}
+
+.grid{display:grid;gap:16px}
+.grid.two{grid-template-columns:1fr 1fr}
+.grid.three{grid-template-columns:repeat(3,1fr)}
+@media (max-width:700px){
+  .grid.two,.grid.three{grid-template-columns:1fr}
+}
+
+/* ============================ OPTIONS ============================ */
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.opts.stack{grid-template-columns:1fr}
+.opt{
+  display:flex;align-items:center;gap:10px;padding:11px 14px;
+  border:1.5px solid var(--line);border-radius:11px;background:#fff;
+  cursor:pointer;font-size:14.5px;font-weight:500;transition:.16s;user-select:none;
+}
+.opt:hover{border-color:#a9cdbc;background:#fbfefc}
+.opt input{accent-color:var(--green);width:18px;height:18px;flex:0 0 18px;margin:0;cursor:pointer}
+.opt:has(input:checked){
+  border-color:var(--green);background:var(--green-50);
+  box-shadow:0 0 0 3px rgba(0,135,81,.10);font-weight:700;color:var(--green-900);
+}
+.opt:has(input:focus-visible){box-shadow:0 0 0 4px rgba(0,135,81,.2)}
+
+/* ============================ UPLOADS ============================ */
+.file-input{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;clip:rect(0 0 0 0)}
+.upload{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:5px;text-align:center;padding:22px 16px;border:2px dashed #c3dbcf;
+  border-radius:12px;background:#fbfefc;cursor:pointer;transition:.18s;
+}
+.upload:hover{border-color:var(--green);background:var(--green-50)}
+.upload:focus-within{border-color:var(--green);box-shadow:0 0 0 4px rgba(0,135,81,.13)}
+.upload.filled{border-style:solid;border-color:var(--green);background:var(--green-50)}
+.up-icon{font-size:24px;line-height:1}
+.up-title{font-weight:700;font-size:14.5px;color:#173b2b}
+.up-hint{font-size:12.4px;color:var(--muted);font-weight:500}
+.up-name{
+  margin-top:4px;font-size:12.5px;font-weight:700;color:var(--green-700);
+  word-break:break-word;max-width:100%;
+}
+.previews{display:flex;flex-wrap:wrap;gap:10px;margin-top:11px}
+.thumb{
+  width:84px;height:84px;border-radius:11px;overflow:hidden;border:1.5px solid var(--line);
+  position:relative;background:#fff;box-shadow:0 2px 8px rgba(0,80,45,.08);
+}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.thumb .x{
+  position:absolute;top:3px;right:3px;width:20px;height:20px;border-radius:50%;
+  background:var(--red);color:#fff;border:none;font-size:12px;line-height:1;
+  cursor:pointer;display:grid;place-items:center;font-weight:800;
+}
+
+/* ============================ ALERTS ============================ */
+.alert{padding:15px 17px;border-radius:12px;font-size:14.3px;margin:0 0 18px;display:none;line-height:1.5}
+.alert.ok{display:block;background:#eaf7f0;border:1.5px solid var(--green);color:#065f3a}
+.alert.err{display:block;background:var(--red-50);border:1.5px solid var(--red);color:#8e1220}
+.alert b{font-weight:800}
+
+/* ============================ BUTTON ============================ */
+.submit-wrap{padding:6px 0 48px;text-align:center}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  width:100%;max-width:520px;padding:17px 28px;border:none;border-radius:13px;
+  background:linear-gradient(135deg,var(--green-700),var(--green) 55%,#12a866);
+  color:#fff;font-family:inherit;font-size:16px;font-weight:800;letter-spacing:.2px;
+  cursor:pointer;box-shadow:0 10px 26px rgba(0,135,81,.35);transition:.2s;
+}
+.btn:hover{transform:translateY(-2px);box-shadow:0 14px 32px rgba(0,135,81,.42)}
+.btn:active{transform:translateY(0)}
+.btn:disabled{opacity:.65;cursor:not-allowed;transform:none;box-shadow:none}
+.spinner{
+  width:18px;height:18px;border:2.5px solid rgba(255,255,255,.35);
+  border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite;display:none;
+}
+.btn.loading .spinner{display:block}
+@keyframes spin{to{transform:rotate(360deg)}}
+.submit-note{margin:14px auto 0;max-width:520px;font-size:12.4px;color:var(--muted);line-height:1.5}
+
+/* ============================ SUCCESS ============================ */
+.success-card{
+  display:none;background:#fff;border:1.5px solid var(--green);border-radius:var(--radius);
+  box-shadow:var(--shadow);padding:34px 26px;text-align:center;margin-bottom:30px;
+}
+.success-card.show{display:block;animation:fadeUp .45s ease}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.success-icon{
+  width:74px;height:74px;border-radius:50%;margin:0 auto 16px;
+  background:linear-gradient(135deg,var(--green),#19b56f);color:#fff;
+  display:grid;place-items:center;font-size:36px;font-weight:800;
+  box-shadow:0 10px 26px rgba(0,135,81,.35);
+}
+.success-card h2{margin:0 0 8px;font-size:21px;color:var(--green-900)}
+.success-card p{margin:0 auto 10px;font-size:14.5px;color:#33544a;max-width:560px}
+.success-card .ref{
+  display:inline-block;margin-top:12px;padding:9px 16px;border-radius:10px;
+  background:var(--green-50);border:1px dashed var(--green);
+  font-weight:800;color:var(--green-900);font-size:14px;letter-spacing:.4px;
+}
+
+/* ============================ FOOTER ============================ */
+.site-footer{
+  background:linear-gradient(135deg,#003a22,#00693f);color:#dff0e7;
+  padding:26px 0;text-align:center;font-size:13px;line-height:1.6;
+}
+.site-footer strong{color:#fff}
+.site-footer .dot{color:var(--red);font-weight:800}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+</style>
+</head>
+<body>
+
+<!-- ================================================================
+     HEADER  ·  LOGO SLOT
+     Replace the src below with your logo file (e.g. "apcn-logo.png")
+     or a hosted URL. If the file is missing, the APCN text fallback shows.
+     ================================================================ -->
+<header class="site-header">
+  <div class="wrap header-inner">
+    <div class="logo-box">
+      <img id="apcnLogo" src="./LOGO.jpeg" alt="Association of Professional Chefs Nigeria logo" />
+      <span class="logo-fallback" id="logoFallback">APCN</span>
+    </div>
+    <div class="brand-text">
+      <h1>Association of Professional Chefs Nigeria</h1>
+      <p>Professional Membership Registration &amp; National Database</p>
+      <span class="brand-tag">APCN &nbsp;•&nbsp; Official Registration Portal</span>
+    </div>
+  </div>
+  <div class="flag-stripe"><span class="g"></span><span class="w"></span><span class="r"></span></div>
+</header>
+
+<!-- ======================= PROGRESS BAR ======================= -->
+<div class="progress-bar">
+  <div class="wrap progress-inner">
+    <div class="track"><div class="fill" id="progressFill"></div></div>
+    <div class="progress-text" id="progressText">0% complete</div>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <!-- ======================= FEE NOTICE ======================= -->
+  <div class="fee-card">
+    <div class="fee-icon">👨‍🍳</div>
+    <div>
+      <h3>APCN Registration Fee</h3>
+      <p>
+        <span class="fee-amount" id="feeAmount">₦150,000</span> —
+        includes your official <strong>APCN Chef Jacket</strong>. Payment instructions will be sent
+        to you by email after your registration is reviewed.
+      </p>
+    </div>
+  </div>
+
+  <!-- ======================= SUCCESS PANEL ======================= -->
+  <div class="success-card" id="successCard">
+    <div class="success-icon">✓</div>
+    <h2>Registration Submitted Successfully</h2>
+    <p><strong>Thank you for registering with the Association of Professional Chefs Nigeria (APCN).</strong></p>
+    <p>Your membership registration has been successfully submitted. Your information and supporting documents
+       will be reviewed by the Association, and you will be contacted regarding the next steps in your membership process.</p>
+    <p>We appreciate your interest in joining APCN and contributing to the growth, professionalism,
+       and development of Nigeria's culinary industry.</p>
+    <div class="ref" id="refNumber">Ref: APCN-000000</div>
+  </div>
+
+  <!-- ======================= FORM ======================= -->
+  <form id="apcnForm" novalidate>
+
+    <!-- hidden helpers for EmailJS templates -->
+    <input type="hidden" name="from_name" id="fromName" value="" />
+    <input type="hidden" name="reply_to" id="replyTo" value="" />
+    <input type="hidden" name="membership_fee" value="₦150,000 (includes APCN Chef Jacket)" />
+    <input type="hidden" name="submitted_at" id="submittedAt" value="" />
+    <input type="hidden" name="reference_no" id="referenceNo" value="" />
+
+    <!-- ============================================================
+         SECTION 1 — PERSONAL INFORMATION
+         ============================================================ -->
+    <section class="section">
+      <div class="section-head">
+        <div class="badge">1</div>
+        <div>
+          <h2>Personal Information</h2>
+          <p>Fields marked <span style="color:var(--red);font-weight:800">*</span> are required</p>
+        </div>
+      </div>
+      <div class="section-body">
+
+        <div class="field">
+          <label class="lbl" for="fullName">Full Name <span class="req">*</span></label>
+          <input type="text" id="fullName" name="fullName" required autocomplete="name"
+                 placeholder="Exactly as you want it on your APCN membership certificate" />
+          <span class="hint">This name will appear on your APCN membership certificate.</span>
+        </div>
+
+        <div class="grid two">
+          <div class="field">
+            <label class="lbl" for="dob">Date of Birth <span class="req">*</span></label>
+            <input type="date" id="dob" name="dob" required autocomplete="bday" />
+          </div>
+          <div class="field">
+            <label class="lbl" for="gender">Gender <span class="req">*</span></label>
+            <select id="gender" name="gender" required>
+              <option value="">Select gender</option>
+              <option>Male</option>
+              <option>Female</option>
+              <option>Prefer not to say</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid two">
+          <div class="field">
+            <label class="lbl" for="nationality">Nationality <span class="req">*</span></label>
+            <input type="text" id="nationality" name="nationality" required value="Nigerian" autocomplete="country-name" />
+          </div>
+          <div class="field">
+            <label class="lbl" for="stateOfOrigin">State of Origin <span class="req">*</span></label>
+            <select id="stateOfOrigin" name="stateOfOrigin" required>
+              <option value="">Select state</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid two">
+          <div class="field">
+            <label class="lbl" for="stateOfResidence">State of Residence <span class="req">*</span></label>
+            <select id="stateOfResidence" name="stateOfResidence" required>
+              <option value="">Select state</option>
+            </select>
+          </div>
+          <div class="field">
+            <label class="lbl" for="lga">Local Government Area <span class="req">*</span></label>
+            <input type="text" id="lga" name="lga" required placeholder="e.g. Ikeja" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="lbl" for="address">Residential Address <span class="req">*</span></label>
+          <textarea id="address" name="address" required rows="3" autocomplete="street-address"
+                    placeholder="House number, street, area, town/city, state"></textarea>
+        </div>
+
+        <div class="grid two">
+          <div class="field">
+            <label class="lbl" for="phone">Phone / WhatsApp Number <span class="req">*</span></label>
+            <input type="tel" id="phone" name="phone" required autocomplete="tel" placeholder="+234 800 000 0000" />
+          </div>
+          <div class="field">
+            <label class="lbl" for="email">Email Address <span class="req">*</span></label>
+            <input type="email" id="email" name="email" required autocomplete="email" placeholder="you@example.com" />
+          </div>
+        </div>
+
+        <div class="grid three">
+          <div class="field">
+            <label class="lbl" for="emgName">Emergency Contact Name <span class="req">*</span></label>
+            <input type="text" id="emgName" name="emgName" required placeholder="Full name" />
+          </div>
+          <div class="field">
+            <label class="lbl" for="emgPhone">Emergency Contact Phone <span class="req">*</span></label>
+            <input type="tel" id="emgPhone" name="emgPhone" required placeholder="+234 800 000 0000" />
+          </div>
+          <div class="field">
+            <label class="lbl" for="emgRelation">Relationship <span class="req">*</span></label>
+            <input type="text" id="emgRelation" name="emgRelation" required placeholder="e.g. Spouse, Sibling" />
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION 2 — PROFESSIONAL PROFILE
+         ============================================================ -->
+    <section class="section">
+      <div class="section-head">
+        <div class="badge">2</div>
+        <div>
+          <h2>Professional Profile</h2>
+          <p>Your culinary career at a glance</p>
+        </div>
+      </div>
+      <div class="section-body">
+
+        <div class="field">
+          <label class="lbl" for="proTitle">Current Professional Title <span class="req">*</span></label>
+          <input type="text" id="proTitle" name="proTitle" required list="titleOptions"
+                 placeholder="Chef, Executive Chef, Pastry Chef, Caterer, Culinary Instructor…" />
+          <datalist id="titleOptions">
+            <option>Chef</option>
+            <option>Executive Chef</option>
+            <option>Sous Chef</option>
+            <option>Head Chef</option>
+            <option>Pastry Chef</option>
+            <option>Baker</option>
+            <option>Caterer</option>
+            <option>Culinary Instructor</option>
+            <option>Kitchen Manager</option>
+            <option>Food Entrepreneur</option>
+            <option>Food &amp; Beverage Professional</option>
+            <option>Hospitality Professional</option>
+          </datalist>
+        </div>
+
+        <div class="grid two">
+          <div class="field">
+            <label class="lbl" for="workplace">Current Place of Work / Business Name <span class="req">*</span></label>
+            <input type="text" id="workplace" name="workplace" required placeholder="Restaurant, hotel, company or your business" />
+          </div>
+          <div class="field">
+            <label class="lbl" for="position">Current Position / Designation <span class="req">*</span></label>
+            <input type="text" id="position" name="position" required placeholder="e.g. Executive Sous Chef" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="lbl">Years of Professional Culinary / Hospitality Experience <span class="req">*</span></label>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="yearsExperience" value="Less than 1 year" required /> Less than 1 year</label>
+            <label class="opt"><input type="radio" name="yearsExperience" value="1–3 years" /> 1–3 years</label>
+            <label class="opt"><input type="radio" name="yearsExperience" value="4–6 years" /> 4–6 years</label>
+            <label class="opt"><input type="radio" name="yearsExperience" value="7–10 years" /> 7–10 years</label>
+            <label class="opt"><input type="radio" name="yearsExperience" value="11–15 years" /> 11–15 years</label>
+            <label class="opt"><input type="radio" name="yearsExperience" value="Above 15 years" /> Above 15 years</label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="lbl" for="specialization">Primary Area of Culinary Specialization <span class="req">*</span></label>
+          <select id="specialization" name="specialization" required>
+            <option value="">Select your primary specialization</option>
+            <option>Nigerian/African Cuisine</option>
+            <option>Continental Cuisine</option>
+            <option>Pastry &amp; Bakery</option>
+            <option>Cake Making &amp; Decoration</option>
+            <option>Grills &amp; Barbecue</option>
+            <option>Fine Dining</option>
+            <option>Catering &amp; Event Services</option>
+            <option>Food Production</option>
+            <option>Culinary Education</option>
+            <option>Hospitality Management</option>
+            <option>Food &amp; Beverage</option>
+            <option>Mixology</option>
+            <option>Other</option>
+          </select>
+        </div>
+
+        <div class="field" data-cond="specialization:Other">
+          <label class="lbl" for="otherSpecialization">If Other, please specify</label>
+          <input type="text" id="otherSpecialization" name="otherSpecialization" placeholder="Your specialization" />
+        </div>
+
+        <div class="field">
+          <label class="lbl" for="otherSkills">Additional Culinary Skills or Specializations</label>
+          <textarea id="otherSkills" name="otherSkills" rows="3"
+                    placeholder="List any other skills — e.g. butchery, sous-vide, menu engineering, HACCP, food styling…"></textarea>
+        </div>
+
+        <div class="field">
+          <label class="lbl">Current Employment Status <span class="req">*</span></label>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="employmentStatus" value="Employed" required /> Employed</label>
+            <label class="opt"><input type="radio" name="employmentStatus" value="Self-employed" /> Self-employed</label>
+            <label class="opt"><input type="radio" name="employmentStatus" value="Business owner" /> Business owner</label>
+            <label class="opt"><input type="radio" name="employmentStatus" value="Freelance/Contract Chef" /> Freelance / Contract Chef</label>
+            <label class="opt"><input type="radio" name="employmentStatus" value="Currently not employed" /> Currently not employed</label>
+            <label class="opt"><input type="radio" name="employmentStatus" value="Other" /> Other</label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="lbl" for="roleDescription">
+            Briefly describe your current culinary role, business, or professional activities <span class="req">*</span>
+          </label>
+          <textarea id="roleDescription" name="roleDescription" required rows="4"
+                    placeholder="Tell us what you do day-to-day — your kitchen, your team, your clients, your business…"></textarea>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION 3 — EDUCATION, TRAINING & CERTIFICATIONS
+         ============================================================ -->
+    <section class="section">
+      <div class="section-head">
+        <div class="badge">3</div>
+        <div>
+          <h2>Education, Training &amp; Certifications</h2>
+          <p>Your academic and professional qualifications</p>
+        </div>
+      </div>
+      <div class="section-body">
+
+        <div class="field">
+          <label class="lbl">Highest Educational Qualification <span class="req">*</span></label>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="education" value="Secondary School" required /> Secondary School</label>
+            <label class="opt"><input type="radio" name="education" value="OND" /> OND</label>
+            <label class="opt"><input type="radio" name="education" value="HND" /> HND</label>
+            <label class="opt"><input type="radio" name="education" value="Bachelor's Degree" /> Bachelor's Degree</label>
+            <label class="opt"><input type="radio" name="education" value="Master's Degree" /> Master's Degree</label>
+            <label class="opt"><input type="radio" name="education" value="PhD" /> PhD</label>
+            <label class="opt"><input type="radio" name="education" value="Other" /> Other</label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="lbl" for="culinarySchool">Name of Culinary School / Institution Attended</label>
+          <input type="text" id="culinarySchool" name="culinarySchool" placeholder="If applicable" />
+        </div>
+
+        <div class="field">
+          <label class="lbl">Have you received any formal culinary or hospitality training? <span class="req">*</span></label>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="formalTraining" value="Yes" required /> Yes</label>
+            <label class="opt"><input type="radio" name="formalTraining" value="No" /> No</label>
+            <label class="opt"><input type="radio" name="formalTraining" value="Apprenticeship/on-the-job training" /> Apprenticeship / on-the-job training</label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="lbl" for="certifications">Culinary, Hospitality, Food Safety or Professional Certifications</label>
+          <textarea id="certifications" name="certifications" rows="3"
+                    placeholder="e.g. City &amp; Guilds Culinary Arts, HACCP, ServSafe, Food Hygiene Certificate, NAB approved diploma…"></textarea>
+        </div>
+
+        <div class="field">
+          <label class="lbl">Upload Copies of Relevant Professional Certificates</label>
+          <label class="upload" for="certificates" id="certificatesLabel">
+            <span class="up-icon">📄</span>
+            <span class="up-title">Tap to upload certificates</span>
+            <span class="up-hint">PDF, JPG or PNG · you may select multiple files</span>
+            <span class="up-name" id="certificatesName"></span>
+          </label>
+          <input class="file-input" type="file" id="certificates" name="certificates"
+                 accept=".pdf,.jpg,.jpeg,.png" multiple />
+          <span class="hint">Optional, or required depending on your APCN membership category.</span>
+          <div class="previews" id="certificatesPreview"></div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION 4 — WORK EXPERIENCE
+         ============================================================ -->
+    <section class="section">
+      <div class="section-head">
+        <div class="badge">4</div>
+        <div>
+          <h2>Work Experience</h2>
+          <p>Your professional track record</p>
+        </div>
+      </div>
+      <div class="section-body">
+
+        <div class="field">
+          <label class="lbl" for="workHistory">Previous Places of Work, Restaurants, Hotels, Catering Companies or Culinary Businesses</label>
+          <textarea id="workHistory" name="workHistory" rows="3"
+                    placeholder="List them with dates where possible — e.g. Eko Hotel (2019–2022), The Place (2017–2019)"></textarea>
+        </div>
+
+        <div class="field">
+          <label class="lbl" for="previousRoles">Previous Roles and Responsibilities</label>
+          <textarea id="previousRoles" name="previousRoles" rows="3"
+                    placeholder="Describe the roles you held and what you were responsible for"></textarea>
+        </div>
+
+        <div class="field">
+          <label class="lbl" for="achievements">Major Professional Achievements</label>
+          <textarea id="achievements" name="achievements" rows="3"
+                    placeholder="Awards, menu launches, team growth, revenue impact, notable clients…"></textarea>
+        </div>
+
+        <div class="field">
+          <label class="lbl">Have you participated in any culinary competitions, exhibitions, food festivals or professional events? <span class="req">*</span></label>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="competitions" value="Yes" required /> Yes</label>
+            <label class="opt"><input type="radio" name="competitions" value="No" /> No</label>
+          </div>
+        </div>
+
+        <div class="field" data-cond="competitions:Yes">
+          <label class="lbl" for="competitionDetails">If Yes, list the events and any awards or recognitions received</label>
+          <textarea id="competitionDetails" name="competitionDetails" rows="3"
+                    placeholder="Event name, year, location, award or recognition"></textarea>
+        </div>
+
+        <div class="field">
+          <label class="lbl">Have you trained, mentored or supervised other chefs or culinary professionals? <span class="req">*</span></label>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="mentored" value="Yes" required /> Yes</label>
+            <label class="opt"><input type="radio" name="mentored" value="No" /> No</label>
+          </div>
+        </div>
+
+        <div class="field" data-cond="mentored:Yes">
+          <label class="lbl" for="mentoringDetails">If Yes, briefly describe your experience</label>
+          <textarea id="mentoringDetails" name="mentoringDetails" rows="3"
+                    placeholder="Who you trained, for how long, and the outcome"></textarea>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION 5 — PHOTOGRAPH & DOCUMENT UPLOADS
+         ============================================================ -->
+    <section class="section">
+      <div class="section-head">
+        <div class="badge">5</div>
+        <div>
+          <h2>Required Photograph &amp; Document Uploads</h2>
+          <p>For APCN's membership database, professional profile, identification and official records</p>
+        </div>
+      </div>
+      <div class="section-body">
+
+        <!-- A. Personal photographs -->
+        <div class="field">
+          <label class="lbl">📸 A. Professional Portrait / Headshot <span class="req">*</span></label>
+          <label class="upload" for="headshot" id="headshotLabel">
+            <span class="up-icon">🧑‍🍳</span>
+            <span class="up-title">Tap to upload your professional headshot</span>
+            <span class="up-hint">Clear, recent photo in chef uniform or corporate attire · JPG or PNG · max 5MB</span>
+            <span class="up-name" id="headshotName"></span>
+          </label>
+          <input class="file-input" type="file" id="headshot" name="headshot" accept="image/*" required />
+          <div class="previews" id="headshotPreview"></div>
+        </div>
+
+        <div class="field">
+          <label class="lbl">📸 Second Personal Photograph <span style="color:var(--muted);font-weight:600">(optional)</span></label>
+          <label class="upload" for="secondPhoto" id="secondPhotoLabel">
+            <span class="up-icon">🖼️</span>
+            <span class="up-title">Tap to upload a second photograph</span>
+            <span class="up-hint">Optional · JPG or PNG · max 5MB</span>
+            <span class="up-name" id="secondPhotoName"></span>
+          </label>
+          <input class="file-input" type="file" id="secondPhoto" name="secondPhoto" accept="image/*" />
+          <div class="previews" id="secondPhotoPreview"></div>
+        </div>
+
+        <!-- B. CV -->
+        <div class="field">
+          <label class="lbl">📄 B. Updated Professional CV <span class="req">*</span></label>
+          <label class="upload" for="cv" id="cvLabel">
+            <span class="up-icon">📑</span>
+            <span class="up-title">Tap to upload your updated professional CV</span>
+            <span class="up-hint">PDF preferred · should include profile, experience, education, skills, certifications &amp; training</span>
+            <span class="up-name" id="cvName"></span>
+          </label>
+          <input class="file-input" type="file" id="cv" name="cv" accept=".pdf,.doc,.docx" required />
+          <div class="previews" id="cvPreview"></div>
+        </div>
+
+        <!-- C. Evidence of professional work -->
+        <div class="field">
+          <label class="lbl">👨‍🍳 C. Evidence of Professional Work — 3 to 5 Photographs <span class="req">*</span></label>
+          <label class="upload" for="workPhotos" id="workPhotosLabel">
+            <span class="up-icon">📷</span>
+            <span class="up-title">Tap to upload 3–5 photographs of your culinary work</span>
+            <span class="up-hint">JPG or PNG · minimum 3, maximum 5 · max 5MB each</span>
+            <span class="up-name" id="workPhotosName"></span>
+          </label>
+          <input class="file-input" type="file" id="workPhotos" name="workPhotos" accept="image/*" multiple required />
+          <span class="hint">
+            Acceptable examples: dishes you prepared or plated · pastries, cakes or bakery products ·
+            buffet setups or catering presentations · your work in a restaurant, hotel or kitchen ·
+            culinary demonstrations · exhibitions, competitions or food festivals · kitchen operations ·
+            your work as a culinary instructor or trainer.
+          </span>
+          <div class="previews" id="workPhotosPreview"></div>
+          <div class="alert err" id="workPhotosError" style="margin-top:12px"></div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION 6 — MEMBERSHIP & PROFESSIONAL AFFILIATION
+         ============================================================ -->
+    <section class="section">
+      <div class="section-head">
+        <div class="badge">6</div>
+        <div>
+          <h2>Membership &amp; Professional Affiliation</h2>
+          <p>Tell us about the category and community you belong to</p>
+        </div>
+      </div>
+      <div class="section-body">
+
+        <div class="field">
+          <label class="lbl" for="membershipCategory">Which APCN Membership Category are you applying for? <span class="req">*</span></label>
+          <select id="membershipCategory" name="membershipCategory" required>
+            <option value="">Select a membership category</option>
+            <option>Professional Chef</option>
+            <option>Pastry Chef / Baker</option>
+            <option>Caterer</option>
+            <option>Culinary Educator / Instructor</option>
+            <option>Culinary Student / Apprentice</option>
+            <option>Food &amp; Beverage Professional</option>
+            <option>Hospitality Professional</option>
+            <option>Other category as approved by APCN</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label class="lbl">Are you currently a member of any culinary, hospitality or professional association? <span class="req">*</span></label>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="otherAssociation" value="Yes" required /> Yes</label>
+            <label class="opt"><input type="radio" name="otherAssociation" value="No" /> No</label>
+          </div>
+        </div>
+
+        <div class="field" data-cond="otherAssociation:Yes">
+          <label class="lbl" for="associationNames">If Yes, state the name of the association(s)</label>
+          <input type="text" id="associationNames" name="associationNames" placeholder="Association name(s)" />
+        </div>
+
+        <div class="field">
+          <label class="lbl">Have you previously registered with APCN? <span class="req">*</span></label>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="previousApcn" value="Yes" required /> Yes</label>
+            <label class="opt"><input type="radio" name="previousApcn" value="No" /> No</label>
+          </div>
+        </div>
+
+        <div class="field" data-cond="previousApcn:Yes">
+          <label class="lbl" for="previousApcnNumber">If Yes, provide your previous APCN membership number (if available)</label>
+          <input type="text" id="previousApcnNumber" name="previousApcnNumber" placeholder="e.g. APCN/PRO/2019/0142" />
+        </div>
+
+        <div class="field">
+          <label class="lbl" for="whyJoin">Why would you like to become a member of the Association of Professional Chefs Nigeria? <span class="req">*</span></label>
+          <textarea id="whyJoin" name="whyJoin" required rows="3"
+                    placeholder="Share your motivation in a few sentences"></textarea>
+        </div>
+
+        <div class="field">
+          <label class="lbl" for="contribution">What value or contribution do you believe you can bring to APCN?</label>
+          <textarea id="contribution" name="contribution" rows="3"
+                    placeholder="Skills, networks, experience, mentorship, training, events…"></textarea>
+        </div>
+
+        <div class="field">
+          <label class="lbl">Are you willing to participate in APCN activities, programmes, meetings, training, culinary events and professional development initiatives? <span class="req">*</span></label>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="willingParticipate" value="Yes" required /> Yes</label>
+            <label class="opt"><input type="radio" name="willingParticipate" value="No" /> No</label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="lbl">Are you willing to abide by the constitution, rules, regulations and professional code of conduct of APCN? <span class="req">*</span></label>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="willingAbide" value="Yes" required /> Yes</label>
+            <label class="opt"><input type="radio" name="willingAbide" value="No" /> No</label>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION 7 — PROFESSIONAL REFERENCES
+         ============================================================ -->
+    <section class="section">
+      <div class="section-head">
+        <div class="badge">7</div>
+        <div>
+          <h2>Professional References</h2>
+          <p>One reference recommended, two preferred</p>
+        </div>
+      </div>
+      <div class="section-body">
+
+        <div class="grid two">
+          <div class="field">
+            <label class="lbl" for="ref1Name">Reference 1 — Name <span class="req">*</span></label>
+            <input type="text" id="ref1Name" name="ref1Name" required placeholder="Full name" />
+          </div>
+          <div class="field">
+            <label class="lbl" for="ref1Title">Reference 1 — Professional Title / Designation <span class="req">*</span></label>
+            <input type="text" id="ref1Title" name="ref1Title" required placeholder="e.g. Executive Chef" />
+          </div>
+        </div>
+        <div class="grid two">
+          <div class="field">
+            <label class="lbl" for="ref1Org">Reference 1 — Organization / Place of Work <span class="req">*</span></label>
+            <input type="text" id="ref1Org" name="ref1Org" required placeholder="Organization name" />
+          </div>
+          <div class="field">
+            <label class="lbl" for="ref1Phone">Reference 1 — Phone Number <span class="req">*</span></label>
+            <input type="tel" id="ref1Phone" name="ref1Phone" required placeholder="+234 800 000 0000" />
+          </div>
+        </div>
+        <div class="field">
+          <label class="lbl" for="ref1Email">Reference 1 — Email Address</label>
+          <input type="email" id="ref1Email" name="ref1Email" placeholder="reference@example.com" />
+        </div>
+
+        <hr style="border:none;border-top:1px dashed var(--line);margin:22px 0" />
+
+        <p style="margin:0 0 14px;font-size:13px;font-weight:800;color:var(--green-700);letter-spacing:.3px;text-transform:uppercase">
+          Reference 2 (optional)
+        </p>
+
+        <div class="grid two">
+          <div class="field">
+            <label class="lbl" for="ref2Name">Reference 2 — Name</label>
+            <input type="text" id="ref2Name" name="ref2Name" placeholder="Full name" />
+          </div>
+          <div class="field">
+            <label class="lbl" for="ref2Title">Reference 2 — Professional Title / Designation</label>
+            <input type="text" id="ref2Title" name="ref2Title" placeholder="e.g. Pastry Chef" />
+          </div>
+        </div>
+        <div class="grid two">
+          <div class="field">
+            <label class="lbl" for="ref2Org">Reference 2 — Organization / Place of Work</label>
+            <input type="text" id="ref2Org" name="ref2Org" placeholder="Organization name" />
+          </div>
+          <div class="field">
+            <label class="lbl" for="ref2Phone">Reference 2 — Phone Number</label>
+            <input type="tel" id="ref2Phone" name="ref2Phone" placeholder="+234 800 000 0000" />
+          </div>
+        </div>
+        <div class="field">
+          <label class="lbl" for="ref2Email">Reference 2 — Email Address</label>
+          <input type="email" id="ref2Email" name="ref2Email" placeholder="reference@example.com" />
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION 8 — DECLARATION & CONSENT
+         ============================================================ -->
+    <section class="section">
+      <div class="section-head">
+        <div class="badge">8</div>
+        <div>
+          <h2>Declaration &amp; Consent</h2>
+          <p>Please read carefully before submitting</p>
+        </div>
+      </div>
+      <div class="section-body">
+
+        <div class="field">
+          <label class="lbl">Declaration of Information <span class="req">*</span></label>
+          <p style="margin:0 0 12px;font-size:14px;color:#33544a;background:var(--green-50);
+                    border-left:4px solid var(--green);border-radius:10px;padding:13px 15px;line-height:1.6">
+            I confirm that the information provided in this registration form is true, accurate and complete
+            to the best of my knowledge. I understand that APCN reserves the right to verify my professional
+            information and supporting documents. I agree to abide by the constitution, rules, regulations
+            and professional standards of the Association of Professional Chefs Nigeria.
+          </p>
+          <div class="opts stack">
+            <label class="opt">
+              <input type="checkbox" name="declaration" value="I confirm that the information provided is accurate." required />
+              I confirm that the information provided is accurate.
+            </label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="lbl">Consent <span class="req">*</span></label>
+          <div class="opts stack">
+            <label class="opt">
+              <input type="checkbox" name="consentData" value="I consent to APCN keeping my information for membership administration and official professional records." required />
+              I consent to APCN keeping my information for membership administration and official professional records.
+            </label>
+            <label class="opt">
+              <input type="checkbox" name="consentPhotos" value="I consent to the use of my submitted professional photographs for APCN membership profiles, publications, event materials and official publicity, subject to APCN policies." required />
+              I consent to the use of my submitted professional photographs for APCN membership profiles,
+              publications, event materials and official publicity, subject to APCN policies.
+            </label>
+          </div>
+        </div>
+
+        <div class="grid two">
+          <div class="field">
+            <label class="lbl" for="signature">Applicant's Full Name (Electronic Signature) <span class="req">*</span></label>
+            <input type="text" id="signature" name="signature" required
+                   placeholder="Type your full name as your electronic signature" />
+          </div>
+          <div class="field">
+            <label class="lbl" for="regDate">Date of Registration <span class="req">*</span></label>
+            <input type="date" id="regDate" name="regDate" required />
+          </div>
+        </div>
+
+        <div class="alert err" id="formError"></div>
+
+      </div>
+    </section>
+
+    <!-- ======================= SUBMIT ======================= -->
+    <div class="submit-wrap">
+      <button type="submit" class="btn" id="submitBtn">
+        <span class="spinner" aria-hidden="true"></span>
+        <span id="submitLabel">Submit My APCN Registration</span>
+      </button>
+      <p class="submit-note">
+        By submitting this form you confirm that all information provided is accurate and that you accept
+        APCN's constitution, rules, regulations and professional code of conduct.
+      </p>
+    </div>
+
+  </form>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <strong>Association of Professional Chefs Nigeria (APCN)</strong><br />
+    Professional Membership Registration &amp; National Database<br />
+    <span class="dot">•</span> Growing the professionalism of Nigeria's culinary industry <span class="dot">•</span>
+  </div>
+</footer>
+
+<script>
+/* ================================================================
+   1. CONFIGURATION — PUT YOUR EMAILJS KEYS HERE
+   ================================================================ */
+const CONFIG = {
+  PUBLIC_KEY : "YOUR_PUBLIC_KEY",     // EmailJS → Account → General → Public Key
+  SERVICE_ID : "YOUR_SERVICE_ID",     // EmailJS → Email Services → Service ID
+  TEMPLATE_ID: "YOUR_TEMPLATE_ID",    // EmailJS → Email Templates → Template ID
+
+  FEE: "₦150,000",                    // change to "150" or "$150" if needed
+  MAX_FILE_MB: 5,                     // per file
+  MAX_TOTAL_MB: 20,                   // total across all uploads
+  MIN_WORK_PHOTOS: 3,
+  MAX_WORK_PHOTOS: 5
+};
+
+/* ================================================================
+   2. NIGERIAN STATES
+   ================================================================ */
+const NG_STATES = [
+  "Abia","Adamawa","Akwa Ibom","Anambra","Bauchi","Bayelsa","Benue","Borno",
+  "Cross River","Delta","Ebonyi","Edo","Ekiti","Enugu","FCT – Abuja","Gombe",
+  "Imo","Jigawa","Kaduna","Kano","Katsina","Kebbi","Kogi","Kwara","Lagos",
+  "Nasarawa","Niger","Ogun","Ondo","Osun","Oyo","Plateau","Rivers","Sokoto",
+  "Taraba","Yobe","Zamfara","Diaspora / Outside Nigeria"
+];
+
+/* ================================================================
+   3. INIT
+   ================================================================ */
+const form = document.getElementById('apcnForm');
+const submitBtn = document.getElementById('submitBtn');
+const submitLabel = document.getElementById('submitLabel');
+const formError = document.getElementById('formError');
+const successCard = document.getElementById('successCard');
+
+document.addEventListener('DOMContentLoaded', () => {
+  // EmailJS
+  if (window.emailjs) emailjs.init({ publicKey: CONFIG.PUBLIC_KEY });
+
+  // Logo fallback
+  const logo = document.getElementById('apcnLogo');
+  const fallback = document.getElementById('logoFallback');
+  fallback.style.display = 'none';
+  logo.addEventListener('error', () => {
+    logo.style.display = 'none';
+    fallback.style.display = 'grid';
+  });
+  logo.addEventListener('load', () => { fallback.style.display = 'none'; });
+
+  // Fee
+  document.getElementById('feeAmount').textContent = CONFIG.FEE;
+
+  // States
+  ['stateOfOrigin','stateOfResidence'].forEach(id => {
+    const sel = document.getElementById(id);
+    NG_STATES.forEach(s => {
+      const o = document.createElement('option');
+      o.value = s; o.textContent = s;
+      sel.appendChild(o);
+    });
+  });
+
+  // Default date
+  const today = new Date().toISOString().split('T')[0];
+  document.getElementById('regDate').value = today;
+  document.getElementById('dob').max = today;
+
+  // Progress + conditionals
+  form.addEventListener('input', () => { updateProgress(); refreshConditionals(); });
+  form.addEventListener('change', () => { updateProgress(); refreshConditionals(); });
+  refreshConditionals();
+  updateProgress();
+});
+
+/* ================================================================
+   4. CONDITIONAL FIELDS  ("If yes…" / "Other")
+   ================================================================ */
+function refreshConditionals(){
+  document.querySelectorAll('[data-cond]').forEach(box => {
+    const [name, value] = box.dataset.cond.split(':');
+    const inputs = form.querySelectorAll(`[name="${name}"]`);
+    let show = false;
+
+    inputs.forEach(inp => {
+      if (inp.type === 'radio' || inp.type === 'checkbox'){
+        if (inp.checked && inp.value === value) show = true;
+      } else if (inp.value === value){
+        show = true;
+      }
+    });
+
+    box.style.display = show ? '' : 'none';
+    if (!show){
+      box.querySelectorAll('input, select, textarea').forEach(f => { f.value = ''; });
+    }
+  });
+}
+
+/* ================================================================
+   5. PROGRESS BAR
+   ================================================================ */
+function updateProgress(){
+  const seen = new Set();
+  let total = 0, done = 0;
+
+  form.querySelectorAll('input[required], select[required], textarea[required]').forEach(el => {
+    if (el.type === 'radio' || el.type === 'checkbox'){
+      if (seen.has(el.name)) return;
+      seen.add(el.name);
+      total++;
+      if (form.querySelector(`[name="${el.name}"]:checked`)) done++;
+    } else if (el.type === 'file'){
+      total++;
+      if (el.files && el.files.length) done++;
+    } else {
+      total++;
+      if (el.value.trim()) done++;
+    }
+  });
+
+  const pct = total ? Math.round((done / total) * 100) : 0;
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('progressText').textContent = pct + '% complete';
+}
+
+/* ================================================================
+   6. FILE UPLOAD HANDLING (preview, size, count)
+   ================================================================ */
+function humanSize(bytes){
+  return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
+}
+
+function handleUpload(inputId, nameLabelId, previewId, opts = {}){
+  const input   = document.getElementById(inputId);
+  const nameEl  = document.getElementById(nameLabelId);
+  const preview = document.getElementById(previewId);
+  const label   = document.getElementById(inputId + 'Label');
+
+  input.addEventListener('change', () => {
+    const files = Array.from(input.files || []);
+    preview.innerHTML = '';
+    nameEl.textContent = '';
+
+    // size check
+    let totalBytes = 0;
+    for (const f of files){
+      if (f.size > CONFIG.MAX_FILE_MB * 1024 * 1024){
+        showError(`"${f.name}" is larger than ${CONFIG.MAX_FILE_MB}MB. Please upload a smaller file.`);
+        input.value = '';
+        nameEl.textContent = '';
+        label.classList.remove('filled');
+        updateProgress();
+        return;
+      }
+      totalBytes += f.size;
+    }
+
+    // count check (work photos)
+    if (opts.minCount || opts.maxCount){
+      if (files.length && files.length < opts.minCount){
+        showWorkPhotoError(`You have selected ${files.length} photo(s). Minimum is ${opts.minCount}.`);
+      } else if (files.length > opts.maxCount){
+        showWorkPhotoError(`You have selected ${files.length} photo(s). Maximum is ${opts.maxCount}.`);
+        input.value = '';
+        nameEl.textContent = '';
+        label.classList.remove('filled');
+        updateProgress();
+        return;
+      } else {
+        showWorkPhotoError('');
+      }
+    }
+
+    if (files.length){
+      label.classList.add('filled');
+      nameEl.textContent = files.length === 1
+        ? files[0].name
+        : `${files.length} files selected (${humanSize(totalBytes)})`;
+    } else {
+      label.classList.remove('filled');
+    }
+
+    // thumbnails for images
+    files.slice(0, 8).forEach(f => {
+      if (!f.type.startsWith('image/')) return;
+      const url = URL.createObjectURL(f);
+      const d = document.createElement('div');
+      d.className = 'thumb';
+      d.innerHTML = `<img src="${url}" alt="${f.name}">`;
+      preview.appendChild(d);
+    });
+
+    updateProgress();
+  });
+}
+
+function showWorkPhotoError(msg){
+  const box = document.getElementById('workPhotosError');
+  if (msg){ box.textContent = msg; box.classList.add('err'); box.style.display = 'block'; }
+  else { box.textContent = ''; box.style.display = 'none'; }
+}
+
+handleUpload('headshot',    'headshotName',    'headshotPreview');
+handleUpload('secondPhoto', 'secondPhotoName', 'secondPhotoPreview');
+handleUpload('cv',          'cvName',          'cvPreview');
+handleUpload('certificates','certificatesName','certificatesPreview');
+handleUpload('workPhotos',  'workPhotosName',  'workPhotosPreview', {
+  minCount: CONFIG.MIN_WORK_PHOTOS,
+  maxCount: CONFIG.MAX_WORK_PHOTOS
+});
+
+/* ================================================================
+   7. VALIDATION + SUBMIT
+   ================================================================ */
+function showError(msg){
+  formError.textContent = msg;
+  formError.classList.add('err');
+  formError.style.display = 'block';
+  formError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+function clearError(){
+  formError.textContent = '';
+  formError.style.display = 'none';
+}
+
+function validateFiles(){
+  const allFiles = [];
+  ['headshot','secondPhoto','cv','certificates','workPhotos'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el && el.files) Array.from(el.files).forEach(f => allFiles.push(f));
+  });
+
+  // work photo count
+  const wp = document.getElementById('workPhotos').files;
+  if (wp.length < CONFIG.MIN_WORK_PHOTOS){
+    showWorkPhotoError(`Please upload at least ${CONFIG.MIN_WORK_PHOTOS} professional work photographs (you selected ${wp.length}).`);
+    document.getElementById('workPhotos').scrollIntoView({ behavior:'smooth', block:'center' });
+    return false;
+  }
+  if (wp.length > CONFIG.MAX_WORK_PHOTOS){
+    showWorkPhotoError(`Please upload a maximum of ${CONFIG.MAX_WORK_PHOTOS} professional work photographs.`);
+    return false;
+  }
+  showWorkPhotoError('');
+
+  // total size
+  const total = allFiles.reduce((s, f) => s + f.size, 0);
+  if (total > CONFIG.MAX_TOTAL_MB * 1024 * 1024){
+    showError(`Your total upload is ${humanSize(total)}. Please keep all uploads under ${CONFIG.MAX_TOTAL_MB}MB in total.`);
+    return false;
+  }
+  return true;
+}
+
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  clearError();
+
+  // Native validation
+  if (!form.checkValidity()){
+    form.reportValidity();
+    showError('Some required fields are missing or invalid. Please scroll up and check the highlighted fields.');
+    return;
+  }
+
+  // File validation
+  if (!validateFiles()) return;
+
+  // Build reference number
+  const ref = 'APCN-' + Date.now().toString().slice(-6);
+  document.getElementById('referenceNo').value = ref;
+  document.getElementById('submittedAt').value = new Date().toLocaleString('en-NG');
+  document.getElementById('fromName').value = document.getElementById('fullName').value.trim();
+  document.getElementById('replyTo').value  = document.getElementById('email').value.trim();
+
+  // Loading state
+  submitBtn.disabled = true;
+  submitBtn.classList.add('loading');
+  submitLabel.textContent = 'Submitting your registration…';
+
+  try {
+    await emailjs.sendForm(CONFIG.SERVICE_ID, CONFIG.TEMPLATE_ID, form, {
+      publicKey: CONFIG.PUBLIC_KEY
+    });
+
+    // Success
+    document.getElementById('refNumber').textContent = 'Ref: ' + ref;
+    form.style.display = 'none';
+    successCard.classList.add('show');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+
+  } catch (err) {
+    console.error('EmailJS error:', err);
+    showError(
+      'Sorry — we could not submit your registration right now. ' +
+      'Please check your internet connection and try again, or email your details to ' +
+      'info@apcn.org. (Error: ' + (err && err.text ? err.text : 'submission failed') + ')'
+    );
+    submitBtn.disabled = false;
+    submitBtn.classList.remove('loading');
+    submitLabel.textContent = 'Submit My APCN Registration';
+  }
+});
+
+/* ================================================================
+   8. EXTRA — keep signature in sync hint
+   ================================================================ */
+document.getElementById('fullName').addEventListener('blur', function(){
+  const sig = document.getElementById('signature');
+  if (!sig.value.trim()) sig.value = this.value.trim();
+});
+</script>
+</body>
+</html>
