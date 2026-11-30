@@ -59,7 +59,6 @@ img{max-width:100%;display:block}
 }
 .header-inner{display:flex;align-items:center;gap:16px;padding:22px 0 24px;position:relative;z-index:2}
 
-/* LOGO SLOT — replace LOGO.jpeg or paste your logo URL in the src below */
 .logo-box{
   width:74px;height:74px;flex:0 0 74px;border-radius:18px;background:#fff;
   display:grid;place-items:center;overflow:hidden;position:relative;
@@ -111,7 +110,6 @@ img{max-width:100%;display:block}
 .fee-card p{margin:0;font-size:13.5px;color:var(--muted)}
 .fee-amount{font-weight:800;color:var(--red);font-size:17px}
 
-/* Chapter payment block inside the fee card */
 .paybox{
   margin-top:14px;border:1px solid #f0c2c7;border-left:4px solid var(--red);
   background:var(--red-50);border-radius:12px;padding:13px 15px;
@@ -216,12 +214,6 @@ input::placeholder,textarea::placeholder{color:#9db0a7}
   margin-top:4px;font-size:12.5px;font-weight:700;color:var(--green-700);
   word-break:break-word;max-width:100%;
 }
-.previews{display:flex;flex-wrap:wrap;gap:10px;margin-top:11px}
-.thumb{
-  width:84px;height:84px;border-radius:11px;overflow:hidden;border:1.5px solid var(--line);
-  position:relative;background:#fff;box-shadow:0 2px 8px rgba(0,80,45,.08);
-}
-.thumb img{width:100%;height:100%;object-fit:cover}
 
 /* ============================ ALERTS ============================ */
 .alert{padding:15px 17px;border-radius:12px;font-size:14.3px;margin:0 0 18px;display:none;line-height:1.5}
@@ -369,7 +361,6 @@ input:focus,select:focus,textarea:focus{
   box-shadow:inset 0 1px 0 #fff;
 }
 .upload.filled{background:linear-gradient(145deg,#edf8f2,#f8fcfa);box-shadow:0 8px 18px rgba(0,135,81,.07)}
-.thumb{border-radius:13px;border:1px solid #dbe7e1;box-shadow:0 8px 16px rgba(25,71,49,.08)}
 .alert{border-radius:16px}
 .btn{
   border-radius:16px;padding:18px 28px;
@@ -424,11 +415,6 @@ input:focus,select:focus,textarea:focus{
 </head>
 <body>
 
-<!-- ================================================================
-     HEADER  ·  LOGO SLOT
-     The logo file must sit next to this HTML file and be named LOGO.jpeg
-     (or change the src below to any hosted logo URL).
-     ================================================================ -->
 <header class="site-header">
   <div class="wrap header-inner">
     <div class="logo-box">
@@ -495,10 +481,8 @@ input:focus,select:focus,textarea:focus{
   <!-- ======================= FORM ======================= -->
   <form id="apcnForm" novalidate>
 
-    <!-- hidden helpers for EmailJS templates -->
     <input type="hidden" name="from_name" id="fromName" value="" />
     <input type="hidden" name="reply_to" id="replyTo" value="" />
-    <!-- ▼▼ CHANGE THE FEE STRING HERE IF YOU DECIDE ON A DIFFERENT AMOUNT ▼▼ -->
     <input type="hidden" name="membership_fee" value="₦150,000 (includes APCN Chef Jacket)" />
     <input type="hidden" name="submitted_at" id="submittedAt" value="" />
     <input type="hidden" name="reference_no" id="referenceNo" value="" />
@@ -761,13 +745,12 @@ input:focus,select:focus,textarea:focus{
           <label class="upload" for="certificates" id="certificatesLabel">
             <span class="up-icon">📄</span>
             <span class="up-title">Tap to upload certificates</span>
-            <span class="up-hint">PDF, JPG or PNG · you may select multiple files</span>
+            <span class="up-hint">PDF, DOC or DOCX · you may select multiple files</span>
             <span class="up-name" id="certificatesName"></span>
           </label>
           <input class="file-input" type="file" id="certificates" name="certificates"
-                 accept=".pdf,.jpg,.jpeg,.png" multiple />
+                 accept=".pdf,.doc,.docx" multiple />
           <span class="hint">Optional, or required depending on your APCN membership category.</span>
-          <div class="previews" id="certificatesPreview"></div>
         </div>
 
       </div>
@@ -836,44 +819,20 @@ input:focus,select:focus,textarea:focus{
     </section>
 
     <!-- ============================================================
-         SECTION 5 — PHOTOGRAPH & DOCUMENT UPLOADS
+         SECTION 5 — REQUIRED DOCUMENT UPLOAD (CV only)
          ============================================================ -->
     <section class="section">
       <div class="section-head">
         <div class="badge">5</div>
         <div>
-          <h2>Required Photograph &amp; Document Uploads</h2>
-          <p>For APCN's membership database, professional profile, identification and official records</p>
+          <h2>Required Document Upload</h2>
+          <p>For APCN's membership database and official records</p>
         </div>
       </div>
       <div class="section-body">
 
         <div class="field">
-          <label class="lbl">📸 A. Professional Portrait / Headshot <span class="req">*</span></label>
-          <label class="upload" for="headshot" id="headshotLabel">
-            <span class="up-icon">🧑‍🍳</span>
-            <span class="up-title">Tap to upload your professional headshot</span>
-            <span class="up-hint">Clear, recent photo in chef uniform or corporate attire · JPG or PNG · max 5MB</span>
-            <span class="up-name" id="headshotName"></span>
-          </label>
-          <input class="file-input" type="file" id="headshot" name="headshot" accept="image/*" required />
-          <div class="previews" id="headshotPreview"></div>
-        </div>
-
-        <div class="field">
-          <label class="lbl">📸 Second Personal Photograph <span style="color:var(--muted);font-weight:600">(optional)</span></label>
-          <label class="upload" for="secondPhoto" id="secondPhotoLabel">
-            <span class="up-icon">🖼️</span>
-            <span class="up-title">Tap to upload a second photograph</span>
-            <span class="up-hint">Optional · JPG or PNG · max 5MB</span>
-            <span class="up-name" id="secondPhotoName"></span>
-          </label>
-          <input class="file-input" type="file" id="secondPhoto" name="secondPhoto" accept="image/*" />
-          <div class="previews" id="secondPhotoPreview"></div>
-        </div>
-
-        <div class="field">
-          <label class="lbl">📄 B. Updated Professional CV <span class="req">*</span></label>
+          <label class="lbl">📄 Updated Professional CV <span class="req">*</span></label>
           <label class="upload" for="cv" id="cvLabel">
             <span class="up-icon">📑</span>
             <span class="up-title">Tap to upload your updated professional CV</span>
@@ -881,26 +840,6 @@ input:focus,select:focus,textarea:focus{
             <span class="up-name" id="cvName"></span>
           </label>
           <input class="file-input" type="file" id="cv" name="cv" accept=".pdf,.doc,.docx" required />
-          <div class="previews" id="cvPreview"></div>
-        </div>
-
-        <div class="field">
-          <label class="lbl">👨‍🍳 C. Evidence of Professional Work — 3 to 5 Photographs <span class="req">*</span></label>
-          <label class="upload" for="workPhotos" id="workPhotosLabel">
-            <span class="up-icon">📷</span>
-            <span class="up-title">Tap to upload 3–5 photographs of your culinary work</span>
-            <span class="up-hint">JPG or PNG · minimum 3, maximum 5 · max 5MB each</span>
-            <span class="up-name" id="workPhotosName"></span>
-          </label>
-          <input class="file-input" type="file" id="workPhotos" name="workPhotos" accept="image/*" multiple required />
-          <span class="hint">
-            Acceptable examples: dishes you prepared or plated · pastries, cakes or bakery products ·
-            buffet setups or catering presentations · your work in a restaurant, hotel or kitchen ·
-            culinary demonstrations · exhibitions, competitions or food festivals · kitchen operations ·
-            your work as a culinary instructor or trainer.
-          </span>
-          <div class="previews" id="workPhotosPreview"></div>
-          <div class="alert err" id="workPhotosError" style="margin-top:12px"></div>
         </div>
 
       </div>
@@ -1100,11 +1039,6 @@ input:focus,select:focus,textarea:focus{
               <input type="checkbox" name="consentData" value="I consent to APCN keeping my information for membership administration and official professional records." required />
               I consent to APCN keeping my information for membership administration and official professional records.
             </label>
-            <label class="opt">
-              <input type="checkbox" name="consentPhotos" value="I consent to the use of my submitted professional photographs for APCN membership profiles, publications, event materials and official publicity, subject to APCN policies." required />
-              I consent to the use of my submitted professional photographs for APCN membership profiles,
-              publications, event materials and official publicity, subject to APCN policies.
-            </label>
           </div>
         </div>
 
@@ -1159,9 +1093,7 @@ const CONFIG = {
 
   FEE: "₦150,000",                      // ▼ change to "₦150" only if that is truly the fee
   MAX_FILE_MB: 5,
-  MAX_TOTAL_MB: 20,
-  MIN_WORK_PHOTOS: 3,
-  MAX_WORK_PHOTOS: 5
+  MAX_TOTAL_MB: 20
 };
 
 /* ================================================================
@@ -1185,7 +1117,6 @@ const formError = document.getElementById('formError');
 const successCard = document.getElementById('successCard');
 
 document.addEventListener('DOMContentLoaded', () => {
-  // EmailJS
   if (window.emailjs) emailjs.init({ publicKey: CONFIG.PUBLIC_KEY });
 
   // Logo fallback
@@ -1275,21 +1206,19 @@ function updateProgress(){
 }
 
 /* ================================================================
-   6. FILE UPLOAD HANDLING
+   6. FILE UPLOAD HANDLING (documents only)
    ================================================================ */
 function humanSize(bytes){
   return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
 }
 
-function handleUpload(inputId, nameLabelId, previewId, opts = {}){
-  const input   = document.getElementById(inputId);
-  const nameEl  = document.getElementById(nameLabelId);
-  const preview = document.getElementById(previewId);
-  const label   = document.getElementById(inputId + 'Label');
+function handleUpload(inputId, nameLabelId){
+  const input  = document.getElementById(inputId);
+  const nameEl = document.getElementById(nameLabelId);
+  const label  = document.getElementById(inputId + 'Label');
 
   input.addEventListener('change', () => {
     const files = Array.from(input.files || []);
-    preview.innerHTML = '';
     nameEl.textContent = '';
 
     let totalBytes = 0;
@@ -1305,21 +1234,6 @@ function handleUpload(inputId, nameLabelId, previewId, opts = {}){
       totalBytes += f.size;
     }
 
-    if (opts.minCount || opts.maxCount){
-      if (files.length && files.length < opts.minCount){
-        showWorkPhotoError(`You have selected ${files.length} photo(s). Minimum is ${opts.minCount}.`);
-      } else if (files.length > opts.maxCount){
-        showWorkPhotoError(`You have selected ${files.length} photo(s). Maximum is ${opts.maxCount}.`);
-        input.value = '';
-        nameEl.textContent = '';
-        label.classList.remove('filled');
-        updateProgress();
-        return;
-      } else {
-        showWorkPhotoError('');
-      }
-    }
-
     if (files.length){
       label.classList.add('filled');
       nameEl.textContent = files.length === 1
@@ -1329,33 +1243,12 @@ function handleUpload(inputId, nameLabelId, previewId, opts = {}){
       label.classList.remove('filled');
     }
 
-    files.slice(0, 8).forEach(f => {
-      if (!f.type.startsWith('image/')) return;
-      const url = URL.createObjectURL(f);
-      const d = document.createElement('div');
-      d.className = 'thumb';
-      d.innerHTML = `<img src="${url}" alt="${f.name}">`;
-      preview.appendChild(d);
-    });
-
     updateProgress();
   });
 }
 
-function showWorkPhotoError(msg){
-  const box = document.getElementById('workPhotosError');
-  if (msg){ box.textContent = msg; box.classList.add('err'); box.style.display = 'block'; }
-  else { box.textContent = ''; box.style.display = 'none'; }
-}
-
-handleUpload('headshot',    'headshotName',    'headshotPreview');
-handleUpload('secondPhoto', 'secondPhotoName', 'secondPhotoPreview');
-handleUpload('cv',          'cvName',          'cvPreview');
-handleUpload('certificates','certificatesName','certificatesPreview');
-handleUpload('workPhotos',  'workPhotosName',  'workPhotosPreview', {
-  minCount: CONFIG.MIN_WORK_PHOTOS,
-  maxCount: CONFIG.MAX_WORK_PHOTOS
-});
+handleUpload('cv',          'cvName');
+handleUpload('certificates','certificatesName');
 
 /* ================================================================
    7. VALIDATION + SUBMIT
@@ -1373,22 +1266,10 @@ function clearError(){
 
 function validateFiles(){
   const allFiles = [];
-  ['headshot','secondPhoto','cv','certificates','workPhotos'].forEach(id => {
+  ['cv','certificates'].forEach(id => {
     const el = document.getElementById(id);
     if (el && el.files) Array.from(el.files).forEach(f => allFiles.push(f));
   });
-
-  const wp = document.getElementById('workPhotos').files;
-  if (wp.length < CONFIG.MIN_WORK_PHOTOS){
-    showWorkPhotoError(`Please upload at least ${CONFIG.MIN_WORK_PHOTOS} professional work photographs (you selected ${wp.length}).`);
-    document.getElementById('workPhotos').scrollIntoView({ behavior:'smooth', block:'center' });
-    return false;
-  }
-  if (wp.length > CONFIG.MAX_WORK_PHOTOS){
-    showWorkPhotoError(`Please upload a maximum of ${CONFIG.MAX_WORK_PHOTOS} professional work photographs.`);
-    return false;
-  }
-  showWorkPhotoError('');
 
   const total = allFiles.reduce((s, f) => s + f.size, 0);
   if (total > CONFIG.MAX_TOTAL_MB * 1024 * 1024){
